@@ -1,0 +1,16 @@
+{
+  "templates": [
+    {
+      "name": "daybreak sweep",
+      "difficulty": "easy",
+      "tags": ["journal", "checklist"],
+      "notes": "Capture the previous night, sketch an outline for the new cipher case."
+    },
+    {
+      "name": "midnight audit",
+      "difficulty": "hard",
+      "tags": ["audit", "reflection"],
+      "notes": "Treat this as a refactor: isolate the cipher, log the failures, and pick the next test vector."
+    }
+  ]
+}
