@@ -24,6 +24,17 @@ CipherPilot is a solo-crafted command-line toolkit for planning and logging secu
 2. Hack on a small feature (CLI flag, helper, template) and commit.
 3. Record what worked and what needs iteration so the next commit is deliberate.
 
+## Resources
+- `docs/usage.md` for the quick CLI reference.
+- `docs/field-notes.md` captures my chronological field notes.
+- `docs/templates.md` explains the helper that summarizes the JSON templates in `data/templates.json`.
+- `tests/` stores the simple checks that keep helper functions honest.
+
+## Tests
+```bash
+python -m pytest tests  # optional; tests are small and deterministic
+```
+
 ## Getting started
 ```bash
 git clone git@github-profile228:rubyhed/CipherPilot.git
