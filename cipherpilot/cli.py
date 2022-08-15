@@ -7,6 +7,7 @@ import sys
 from typing import Iterable, Sequence
 
 from .core import CipherPlan, FlightCatalog
+from .templates import load_templates
 from .utils import difficulty_hint, format_plan, merge_tags, random_passphrase
 
 
@@ -46,6 +47,27 @@ def _draft_plan(name: str, difficulty: str, tags: Iterable[str], notes: str, pre
     return plan
 
 
+def _plan_from_template(template_name: str, pretty: bool) -> CipherPlan | None:
+    templates = load_templates()
+    candidate = next(
+        (entry for entry in templates if entry.get("name", "").lower() == template_name.lower()), None
+    )
+    if not candidate:
+        print(f"No template named {template_name!r} found.")
+        return None
+
+    plan = CipherPlan(
+        candidate.get("name", template_name),
+        difficulty=candidate.get("difficulty", "medium"),
+        notes=candidate.get("notes", ""),
+        tags=list(candidate.get("tags", [])),
+    )
+    plan.update_notes("Template imported from data store.")
+    if pretty:
+        print(f"Loaded template {plan.name!r} with priority {plan.priority}.")
+    return plan
+
+
 def run_cli(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="cipherpilot", description="Manage cipher mission notes.")
     parser.add_argument("--list", action="store_true", help="List the seeded mission roster.")
@@ -53,6 +75,7 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--difficulty", default="medium", help="Set the difficulty for the drafted plan.")
     parser.add_argument("--notes", default="", help="Add briefing notes for this plan.")
     parser.add_argument("--tag", action="append", default=[], help="Add a contextual tag.")
+    parser.add_argument("--template", help="Draft a plan from the JSON template store.")
     parser.add_argument("--pretty", action="store_true", help="Show a quick human hint alongside the draft.")
     parser.add_argument(
         "--sample", action="store_true", help="Append a templated plan, then print the catalog for reference."
@@ -65,6 +88,14 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
         sample_plan = CipherPlan("sample horizon", "experimental", tags=["archive"], notes=SAMPLE_NOTES[2])
         catalog.add_plan(sample_plan)
         print_catalog(catalog)
+        return 0
+
+    if args.template:
+        plan = _plan_from_template(args.template, args.pretty)
+        if plan is None:
+            return 1
+        catalog.add_plan(plan)
+        print(format_plan(plan))
         return 0
 
     if args.plan:
@@ -83,4 +114,3 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
 
 def main() -> None:
     sys.exit(run_cli())
-

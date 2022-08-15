@@ -13,6 +13,7 @@
 | `cipherpilot --list` | Print the seeded catalog with priorities. |
 | `cipherpilot --plan "night watch" --difficulty hard --notes "Check the AES proof"` | Draft a new plan and see the formatted note in the terminal. |
 | `cipherpilot --sample` | Add a mocked experimental plan and see the full summary. |
+| `cipherpilot --template "daybreak sweep"` | Build the plan straight from `data/templates.json` with the stored notes and tags. |
 
 ## Why the CLI exists
 It scratches the itch of sketching things at the command line before migrating them into a more formal notebook. I just run it the same way I would run `python -m cipherpilot` so the tools stay available across machines.
