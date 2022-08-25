@@ -12,6 +12,7 @@ CipherPilot is a solo-crafted command-line toolkit for planning and logging secu
 2. Utilities for generating mock cipher difficulty scores, passphrases, and data-source heuristics.
 3. Sample flight plans in JSON so I can reference repeatable setups when I revisit a strategy.
 4. Lightweight tests that assert the helper utilities behave predictably (without needing to run anything yet).
+5. Template wiring so I can feed named plans directly from `data/templates.json` into the CLI.
 
 ## Architecture
 - `cipherpilot` root module keeps the CLI and core flight models.
